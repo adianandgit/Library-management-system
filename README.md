@@ -1,67 +1,81 @@
 # Library Management System
 
-A comprehensive C++ based Library Management System that supports multiple user roles, book management, reservations, and fine calculations. This system is designed to simulate a real-world library environment with features like book management, user roles, reservations, and fine calculations. It provides a robust platform for managing library resources while maintaining different privileges and restrictions for various types of users.
+A C++-based Library Management System that simulates real-world library operations through object-oriented design. The application supports multiple user roles, book circulation, reservation handling, fine management, and persistent storage using CSV files. It is designed to demonstrate fundamental OOP concepts while providing a complete library workflow.
 
-## Overview
+---
 
-The Library Management System is built with a focus on user experience and efficient resource management. It handles multiple copies of books, maintains detailed borrowing histories, and implements a sophisticated reservation system. The system uses CSV files for data persistence, making it lightweight and portable while ensuring that all transaction histories and user data are preserved between sessions.
+# Overview
 
-## Table of Contents
-- [Features](#features)
-- [System Requirements](#system-requirements)
-- [Time Simulation](#time-simulation)
-- [Setup Instructions](#setup-instructions)
-- [File Structure](#file-structure)
-- [User Roles](#user-roles)
-  - [Student](#student)
-  - [Faculty](#faculty)
-  - [Librarian](#librarian)
-- [Book Management](#book-management)
-- [Borrowing Rules](#borrowing-rules)
-- [Fine System](#fine-system)
-- [Reservation System](#reservation-system)
-- [Data Persistence](#data-persistence)
+This project provides a lightweight yet feature-rich library management solution capable of handling multiple copies of books, maintaining transaction histories, enforcing borrowing policies, and managing reservations. Data is stored in CSV files, allowing the application to preserve records across program executions without requiring a database.
 
-## Features
+---
 
-The system offers a comprehensive set of features designed to handle all aspects of library management:
+# Contents
 
-- Multi-user role support with distinct privileges for Students, Faculty, and Librarians
-- Complete book management system including addition, removal, and updates
-- Sophisticated reservation system with automatic notifications
-- Real-time fine calculation and enforcement
-- Detailed borrowing history tracking for both users and books
-- Dynamic status tracking for all books
-- Automated report generation for library statistics
-- Persistent data storage using CSV files for reliability
+* Features
+* Requirements
+* Time Simulation
+* Installation
+* Project Structure
+* User Roles
+* Book Catalog
+* Borrowing Policy
+* Fine Management
+* Reservation Workflow
+* Data Storage
 
-## System Requirements
+---
 
-The system is designed to be lightweight and portable, requiring minimal system resources. To run the Library Management System, you need:
+# Features
 
-- C++ compiler (supporting C++11 or later)
-- File system access for CSV storage
-- Terminal/Console for interface
+The system includes the following capabilities:
 
-The system has been tested on various platforms and should work on any system meeting these basic requirements.
+* Role-based access for Students, Faculty, and Librarians
+* Complete book inventory management
+* Reservation queue with automatic allocation
+* Dynamic fine computation
+* Borrowing and return history tracking
+* Live availability status for every book
+* Library statistics and report generation
+* Persistent CSV-based storage
 
-## Time Simulation
+---
 
-For testing and demonstration purposes, the system currently simulates days using minutes. This allows for quick testing and demonstration of features that would normally operate on a longer timescale. The current simulation uses:
+# Requirements
 
-- Student borrowing period: 15 minutes (simulating 15 days)
-- Faculty borrowing period: 30 minutes (simulating 30 days)
-- Faculty overdue restriction: 60 minutes (simulating 60 days)
-- Fine calculation: 10 rupees per minute (simulating 10 rupees per day)
+To build and execute the application, you need:
 
-This simulation can be easily modified for production use by adjusting the time constants in the code. The relevant modifications can be made in:
-1. `Student::borrowBook()` method for student borrowing duration
-2. `Faculty::borrowBook()` method for faculty borrowing duration
-3. `Account::calculateFine()` method for fine calculations
+* A compiler supporting **C++11** (or newer)
+* Read/write access to the filesystem
+* A terminal or command-line environment
 
-## Setup Instructions
+The project is platform-independent and can be compiled on any operating system with a standard C++ compiler.
 
-1. Create a directory structure:
+---
+
+# Time Simulation
+
+To simplify testing, the project compresses days into minutes. This makes it possible to test borrowing periods and overdue functionality quickly.
+
+Current simulation values:
+
+* Student loan period → **15 minutes** (represents 15 days)
+* Faculty loan period → **30 minutes** (represents 30 days)
+* Faculty overdue restriction → **60 minutes** (represents 60 days)
+* Fine rate → **₹10 per minute** (represents ₹10 per day)
+
+To adapt the system for actual deployment, modify the following methods:
+
+* `Student::borrowBook()`
+* `Faculty::borrowBook()`
+* `Account::calculateFine()`
+
+---
+
+# Installation
+
+### Directory Layout
+
 ```
 Library-Management-System/
 ├── CS253-Assignment1.cpp
@@ -74,190 +88,250 @@ Library-Management-System/
     └── library_report.csv
 ```
 
-2. Compile the program:
+### Compile
+
 ```bash
 g++ -o library CS253-Assignment1.cpp
 ```
 
-3. Run the program:
+### Execute
+
 ```bash
 ./library
 ```
 
-## File Structure
+---
 
-- `CS253-Assignment1.cpp`: Main source code file
-- `data/library_books.csv`: Stores book information
-- `data/library_users.csv`: Stores user information
-- `data/library_transactions.csv`: Tracks current borrowings
-- `data/library_history.csv`: Maintains borrowing history
-- `data/library_reservations.csv`: Tracks book reservations
-- `data/library_report.csv`: Generated library statistics
+# Project Structure
 
-## User Roles
+| File                       | Description                  |
+| -------------------------- | ---------------------------- |
+| `CS253-Assignment1.cpp`    | Main application source      |
+| `library_books.csv`        | Stores catalog information   |
+| `library_users.csv`        | Stores registered users      |
+| `library_transactions.csv` | Active borrow records        |
+| `library_history.csv`      | Historical transactions      |
+| `library_reservations.csv` | Reservation queue            |
+| `library_report.csv`       | Generated library statistics |
 
-The system implements a hierarchical role-based access control with three distinct user types. Each role has specific privileges and restrictions designed to maintain library order and ensure fair resource allocation.
+---
 
-### Student
-Students are the primary users of the library system. They operate under strict borrowing limits and are subject to fines to ensure timely return of books. The system carefully tracks their borrowing history and manages their fines automatically.
+# User Roles
 
-- Can borrow up to 3 books
-- Borrowing duration: 15 minutes
-- Subject to fines for late returns (10 rupees/minute)
-- Can reserve up to 4 books
-- Cannot borrow new books if fine exceeds 500 rupees
-- Features:
-  - View/Pay fines
-  - Search books
-  - Borrow/Return books
-  - View borrowing history
-  - Reserve/Cancel reservations
-  - View reservations
+The application follows a role-based hierarchy where each user category has different permissions.
 
-### Faculty
-Faculty members enjoy extended privileges compared to students, reflecting their academic status and needs. They have longer borrowing periods and are exempt from fines, but are still subject to overdue restrictions to ensure book availability for others.
+## Student
 
-- Can borrow up to 5 books
-- Borrowing duration: 30 minutes
-- No fines for late returns
-- Can reserve up to 4 books
-- Cannot borrow if any book is overdue by more than 60 minutes
-- Features:
-  - Search books
-  - Borrow/Return books
-  - View borrowing history
-  - Reserve/Cancel reservations
-  - View reservations
+Students can borrow books under fixed limits and are subject to overdue fines.
 
-### Librarian
-Librarians serve as system administrators with comprehensive control over the library's resources. They cannot borrow books but have complete management access to maintain the library's collection and monitor usage patterns.
+**Limits**
 
-- Cannot borrow or reserve books
-- Features:
-  - Add new books
-  - Remove books
-  - Update book information
-  - Search books
-  - View all books
-  - View book borrowing history
-  - Generate library reports
+* Maximum 3 borrowed books
+* Borrowing duration: 15 minutes
+* Maximum 4 active reservations
+* Borrowing blocked if outstanding fine exceeds ₹500
 
-## Book Management
+**Available Operations**
 
-The system implements a flexible and robust book management system that can handle multiple copies of the same book while maintaining individual tracking of each copy. Books are identified through both unique ISBNs and Book IDs, allowing for efficient management of multiple copies.
+* Search books
+* Borrow and return books
+* Reserve or cancel reservations
+* View reservation list
+* View borrowing history
+* View and pay fines
 
-### Book Information
-Each book in the system is tracked with comprehensive metadata to ensure proper identification and management. The system maintains detailed information about each book's status and availability.
+---
 
-- Title
-- Author
-- Publisher
-- Year
-- ISBN (unique)
-- Book ID (for multiple copies)
-- Category
-- Status (Available/Borrowed/Reserved)
+## Faculty
+
+Faculty members receive extended borrowing privileges and are exempt from monetary fines.
+
+**Limits**
+
+* Maximum 5 borrowed books
+* Borrowing duration: 30 minutes
+* Maximum 4 reservations
+* Borrowing disabled if any book remains overdue for more than 60 minutes
+
+**Available Operations**
+
+* Search books
+* Borrow and return books
+* Manage reservations
+* View borrowing history
+
+---
+
+## Librarian
+
+Librarians act as administrators responsible for maintaining library resources.
+
+**Permissions**
+
+* Add books
+* Delete books
+* Update book information
+* Search inventory
+* View complete catalog
+* Access borrowing history
+* Generate library reports
+
+Librarians cannot borrow or reserve books.
+
+---
+
+# Book Catalog
+
+Each title is maintained with complete metadata while supporting multiple physical copies.
+
+Stored information includes:
+
+* Title
+* Author
+* Publisher
+* Publication Year
+* ISBN
+* Book ID
+* Category
+* Current Status
 
 ### Search Options
-- Search by title
-- Search by author
-- Search by category
-- Search by ISBN
-- Search by Book ID
 
-## Borrowing Rules
+Users can locate books using:
 
-1. Students:
-   - Maximum 3 books
-   - 15-minute borrowing period (simulating 15 days)
-   - Must clear fines before new borrowing
-   - Account blocked if fine exceeds 500 rupees
+* Title
+* Author
+* Category
+* ISBN
+* Book ID
 
-2. Faculty:
-   - Maximum 5 books
-   - 30-minute borrowing period (simulating 30 days)
-   - No fines
-   - Cannot borrow with books overdue > 60 minutes (simulating 60 days)
+---
 
-## Fine System
+# Borrowing Policy
 
-The fine system is designed to encourage timely return of books and maintain fair access to library resources. It operates in real-time, automatically calculating fines based on overdue duration. The system is implemented only for students, recognizing the different needs and responsibilities of faculty members.
+### Students
 
-- Students only (Faculty exempt)
-- 10 rupees per minute overdue
-- Account blocked at 500 rupees
-- Must return all overdue books before paying fines
-- Fine calculation is real-time
+* Borrow up to 3 books
+* Loan duration of 15 minutes
+* Outstanding fines must be cleared before additional borrowing
+* Accounts are blocked if fines exceed ₹500
 
-## Reservation System
+### Faculty
 
-The reservation system ensures fair access to books that are currently borrowed. It implements a first-come-first-served queue system while maintaining reasonable limits on the number of reservations per user. The system automatically notifies users when their reserved books become available.
+* Borrow up to 5 books
+* Loan duration of 30 minutes
+* No overdue fines
+* Borrowing restricted if any borrowed book exceeds the overdue limit
 
-- Maximum 4 reservations per user
-- Queue-based system
-- Automatic notification on book return
-- Cannot reserve available books
-- Reservation status visible in book details
-- First person in queue gets priority for borrowing
-- Reservation automatically removed after borrowing
+---
 
-## Data Persistence
+# Fine Management
 
-The system uses a robust CSV-based data persistence mechanism that ensures no data is lost between sessions. All aspects of the library system are tracked in separate CSV files, each serving a specific purpose in maintaining the system's state.
+Late fees apply only to student accounts.
 
-1. `library_books.csv`:
-   - Book details
-   - Current status
-   - Due dates
-   - Reservation counts
+Features include:
 
-2. `library_users.csv`:
-   - User IDs
-   - Names
-   - Roles
+* Automatic real-time fine calculation
+* ₹10 charged for every overdue minute
+* Borrowing blocked after ₹500 accumulated fine
+* Overdue books must be returned before fine payment
+* Fine status updated whenever accessed
 
-3. `library_transactions.csv`:
-   - Current borrowings
-   - Due dates
-   - User IDs
+Faculty members are exempt from fines.
 
-4. `library_history.csv`:
-   - Complete borrowing history
-   - Borrow dates
-   - Return dates
+---
 
-5. `library_reservations.csv`:
-   - Current reservations
-   - Reservation queues
+# Reservation Workflow
 
-6. `library_report.csv`:
-   - Generated statistics
-   - Book counts by category
-   - User statistics
-   - Borrowing patterns
+The reservation system enables fair allocation of books that are currently unavailable.
 
-## Important Notes
+Key characteristics:
 
-The system includes several critical features to ensure reliable operation and data integrity. These features work together to maintain consistent system state and provide a smooth user experience.
+* Maximum of 4 reservations per user
+* Queue-based allocation
+* Priority assigned in order of reservation
+* Automatic notification after book return
+* Reservation removed once the user borrows the book
+* Available books cannot be reserved
 
-1. The system automatically saves state:
-   - After each transaction
-   - When users exit properly
-   - Before program termination
+---
 
-2. Time-based features:
-   - Due dates are calculated in real-time
-   - Fines are calculated on-demand
-   - Overdue status is checked at login
+# Data Storage
 
-3. Multiple copies:
-   - Books with same Book ID are treated as copies
-   - Each copy maintains its own status
-   - Reservations are managed across all copies
+The application persists all information using separate CSV files.
 
-4. Error handling:
-   - Duplicate ISBN prevention
-   - Role validation
-   - Borrowing limit checks
-   - Fine threshold checks
-   - Reservation limit checks
+### `library_books.csv`
+
+* Book metadata
+* Availability
+* Due dates
+* Reservation counts
+
+### `library_users.csv`
+
+* User information
+* Roles
+* User IDs
+
+### `library_transactions.csv`
+
+* Active loans
+* Due dates
+* Borrower information
+
+### `library_history.csv`
+
+* Complete borrowing records
+* Borrow timestamps
+* Return timestamps
+
+### `library_reservations.csv`
+
+* Reservation queue
+* Active reservations
+
+### `library_report.csv`
+
+* Library analytics
+* Category-wise statistics
+* User statistics
+* Borrowing trends
+
+---
+
+# Additional Information
+
+To maintain consistency and reliability, the application incorporates several safeguards.
+
+### Automatic Saving
+
+Data is written to storage:
+
+* After every transaction
+* During normal program exit
+* Before application termination
+
+### Time-Based Processing
+
+The system automatically:
+
+* Calculates due dates
+* Computes overdue fines
+* Checks overdue status during login
+
+### Multiple Copy Support
+
+* Multiple copies may share the same Book ID
+* Each copy maintains an independent availability status
+* Reservations are coordinated across all copies
+
+### Validation & Error Handling
+
+The application validates:
+
+* Duplicate ISBN entries
+* User role permissions
+* Borrowing limits
+* Fine thresholds
+* Reservation limits
+* Invalid operations
