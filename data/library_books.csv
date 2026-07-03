@@ -1,0 +1,11 @@
+Title,Author,Publisher,Year,ISBN,BookID,Category,Status,DueDate,ReservationCount
+Introduction to Algorithms,Thomas H. Cormen,MIT Press,2009,978-0262033848,ALGO001,Computer Science,0,0,0
+Physics for Scientists and Engineers,Raymond A. Serway,Cengage Learning,2018,978-1337553292,PHY001,Physics,0,0,0
+Data Structures Using C++,D.S. Malik,Cengage Learning,2017,978-0324782011,CS001,Computer Science,0,0,0
+Pride and Prejudice,Jane Austen,Penguin Classics,1813,978-0141439518,FIC002,Fiction,0,0,0
+Calculus: Early Transcendentals,James Stewart,Cengage Learning,2020,978-1337613927,MATH001,Mathematics,0,0,0
+Database Management Systems,Raghu Ramakrishnan,McGraw-Hill,2020,978-0072465631,CS002,Computer Science,0,0,0
+To Kill a Mockingbird,Harper Lee,Harper Perennial,1960,978-0446310789,FIC003,Fiction,0,0,0
+Organic Chemistry,John McMurry,Cengage Learning,2015,978-1305080485,CHEM001,Chemistry,0,0,0
+Digital Design,M. Morris Mano,Pearson,2012,978-0132774208,CS003,Computer Science,0,0,0
+Digital Design,M. Morris Mano,Pearson,2012,978-0132774209,CS003,Computer Science,0,0,0
